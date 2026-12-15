@@ -18,3 +18,17 @@ npm run dev | npm test | npm run lint | npm run build
 - Validate input on the server: card front and back are required, max 200 characters.
 - Ask before adding any new npm package.
 - Keep files under ~200 lines. Prefer simple, readable code.
+
+## Agent skills
+
+### Issue tracker
+
+Tickets are markdown files in `docs/tickets/`; the PRD is `docs/prd.md`. See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+Default five labels, recorded as a `Status:` line in the ticket file. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: `GLOSSARY.md` and `docs/adr/` at the repo root. See `docs/agents/domain.md`.
