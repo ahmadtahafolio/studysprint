@@ -2,7 +2,7 @@
 
 ## Problem and users
 Students who want to memorise facts need a tiny, fast way to make flashcards and review them so that
-hard cards come back often and easy cards less often. StudySprint is a no-login, single-user flashcard
+hard cards come first and easy cards come later. StudySprint is a no-login, single-user flashcard
 app: create decks, add cards (front = question, back = answer) and study them with Leitner boxes.
 
 ## User stories
@@ -10,8 +10,11 @@ app: create decks, add cards (front = question, back = answer) and study them wi
 2. As a student, I can open a deck and add a card with a front and a back.
 3. As a student, I get a clear error if a card is invalid.
 4. As a student, I can study a deck: I see a card front, reveal the back, then mark "Got it" or "Missed it".
-5. As a student, cards I get right come back less often; cards I miss come back first.
+5. As a student, cards I get right come later in the next study session; cards I miss come back first.
 6. As a student, I can use the app comfortably on my phone.
+7. As a student, I know when an answer was not saved, and I can try again.
+8. As a student, I can rename a deck and edit a card to fix mistakes.
+9. As a student, I can delete a deck or a card I no longer need, after confirming.
 
 ## Acceptance criteria
 - AC1: Creating a deck named "Spanish" shows "Spanish" in the deck list after reload.
@@ -28,6 +31,13 @@ app: create decks, add cards (front = question, back = answer) and study them wi
 - AC12: Opening study on a deck with no cards shows "No cards yet — add some first".
 - AC13: Box changes persist (reload keeps the new box).
 - AC14: The database is never accessed from the browser; only server code uses the secret key.
+- AC15: While an answer is being saved, "Got it" and "Missed it" are disabled; a double tap on "Got it" moves a card from box 2 to box 3, not box 4.
+- AC16: If saving an answer fails, study shows "Could not save answer. Try again." and stays on the same card with the answer still revealed.
+- AC17: Renaming a deck follows AC2 and AC3; the new name shows after reload.
+- AC18: Editing a card follows AC4 to AC6; the new text shows after reload.
+- AC19: Editing a card in box 3 leaves it in box 3.
+- AC20: Deleting a card asks for confirmation; cancelling keeps the card, confirming removes it for good.
+- AC21: Deleting a deck "Spanish" with 12 cards asks "Delete Spanish and its 12 cards?"; cancelling keeps everything, confirming removes the deck and its cards and returns to the deck list.
 
 ## Leitner rules (exact)
 - Boxes are numbered 1 to 5. A new card starts in box 1.
@@ -44,8 +54,13 @@ Row level security is enabled on both tables with no policies; only the server (
 
 ## Test seams
 - `lib/leitner.ts`: `nextBox(box, correct)`, `sortForStudy(cards)`.
+- `lib/answer.ts`: `saveAnswer(startBox, correct, save)`; the database write is passed in as `save`.
 - `lib/validation.ts`: `validateCard({front, back})`, `validateDeckName(name)`.
-Both are pure functions; all logic tests go through them.
+None of these touch the database directly; all logic tests go through them.
+
+## Known limitations
+- All decks are shared and public: anyone with the URL can view, add, edit, delete and study them, which also changes card boxes.
+- Delete confirmation prevents accidents, not malicious visitors. There is no undo.
 
 ## Out of scope
-Login/accounts/sharing; editing or deleting decks and cards (delete deck is a stretch goal); images, rich text, import/export; statistics, charts, streaks, reminders; due-date scheduling; any paid service or API key besides Supabase; AI features.
+Login/accounts, per-user decks, passcodes; undo or restoring deleted items; session size caps; images, rich text, import/export; statistics (beyond the box counts in ticket 6), charts, streaks, reminders; due-date scheduling; any paid service or API key besides Supabase; AI features.
