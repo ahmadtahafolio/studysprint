@@ -55,6 +55,7 @@ Row level security is enabled on both tables with no policies; only the server (
 ## Test seams
 - `lib/leitner.ts`: `nextBox(box, correct)`, `sortForStudy(cards)`.
 - `lib/answer.ts`: `saveAnswer(startBox, correct, save)`; the database write is passed in as `save`.
+- `lib/edit.ts`: `saveDeckName(name, save)`, `saveCardEdit({front, back}, save)`; same pattern.
 - `lib/validation.ts`: `validateCard({front, back})`, `validateDeckName(name)`.
 None of these touch the database directly; all logic tests go through them.
 
