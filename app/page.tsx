@@ -10,7 +10,7 @@ export default async function Home() {
       <DeckForm />
       <ul className="space-y-2">
         {(decks ?? []).map((d) => (
-          <li key={d.id} className="border rounded p-3 bg-white">{d.name}</li>
+          <li key={d.id} className="border rounded p-3 bg-white"><a href={`/decks/${d.id}`} className="block">{d.name}</a></li>
         ))}
         {!decks?.length && <li className="text-stone-500">No decks yet.</li>}
       </ul>
