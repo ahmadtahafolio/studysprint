@@ -11,10 +11,12 @@ export default async function DeckPage({ params }: { params: Promise<{ id: strin
   const { id } = await params;
   const { data: deck } = await db().from("decks").select("id,name").eq("id", id).maybeSingle();
   if (!deck) notFound();
-  const { data: cards } = await db().from("cards").select("id,front,back,box").eq("deck_id", id).order("created_at");
+  const { data: cards, error } = await db().from("cards").select("id,front,back,box").eq("deck_id", id).order("created_at");
+  // Without the cards, the delete confirmation would wrongly describe the deck as empty.
+  if (error) throw new Error("Could not load cards");
   return (
     <main>
-      <DeckTitle deck={deck} />
+      <DeckTitle deck={deck} cardCount={cards.length} />
       <a href={`/decks/${id}/study`} className="text-indigo-600 underline">Study this deck</a>
       {!!cards?.length && (
         <ul aria-label="Cards per box" className="grid grid-cols-5 gap-2 mt-4">

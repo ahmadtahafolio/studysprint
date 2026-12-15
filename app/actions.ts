@@ -3,6 +3,7 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { db } from "@/lib/supabase";
 import { saveAnswer } from "@/lib/answer";
+import { CARD_DELETE_ERROR, DECK_DELETE_ERROR, tryDelete } from "@/lib/delete";
 import { saveCardEdit, saveDeckName, type EditResult } from "@/lib/edit";
 import { validateDeckName, validateCard } from "@/lib/validation";
 
@@ -42,6 +43,18 @@ export async function updateCard(
     const { data, error } = await db().from("cards").update(value).eq("id", cardId).eq("deck_id", deckId).select("id");
     return !error && data.length > 0;
   });
+  if (!result.error) revalidatePath(`/decks/${deckId}`);
+  return result;
+}
+
+// The database deletes the deck's cards with it (on delete cascade).
+export async function deleteDeck(deckId: string) {
+  return tryDelete(() => db().from("decks").delete().eq("id", deckId), DECK_DELETE_ERROR);
+}
+
+export async function deleteCard(deckId: string, cardId: string) {
+  const remove = () => db().from("cards").delete().eq("id", cardId).eq("deck_id", deckId);
+  const result = await tryDelete(remove, CARD_DELETE_ERROR);
   if (!result.error) revalidatePath(`/decks/${deckId}`);
   return result;
 }
