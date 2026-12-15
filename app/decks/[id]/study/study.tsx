@@ -18,7 +18,7 @@ export function Study({ cards, deckId }: { cards: Card[]; deckId: string }) {
   return (
     <div className="mt-6 space-y-4">
       <p className="text-stone-500">Card {i + 1} of {cards.length} · box {c.box}</p>
-      <button onClick={() => setShown(true)} className="w-full min-h-48 border rounded-xl bg-white p-6 text-xl">
+      <button onClick={() => setShown(true)} className="w-full min-h-64 border-2 border-indigo-200 rounded-2xl bg-white p-6 text-2xl shadow-md active:scale-[0.99] transition">
         {shown ? c.back : c.front}
       </button>
       {shown ? (

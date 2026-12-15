@@ -16,7 +16,7 @@ export default async function DeckPage({ params }: { params: Promise<{ id: strin
       <CardForm deckId={id} />
       <ul className="space-y-2">
         {(cards ?? []).map((c) => (
-          <li key={c.id} className="border rounded p-3 bg-white">
+          <li key={c.id} className="border border-stone-200 rounded-xl p-3 bg-white shadow-sm">
             <b>{c.front}</b> — {c.back} <span className="text-stone-500">(box {c.box})</span>
           </li>
         ))}
